@@ -1,12 +1,12 @@
-<a href="https://mikeshiryu.github.io/suporte-kanban-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="Kanban de Suporte. Chamado parado aparece para todo mundo"></a>
+<a href="https://mikeshiryu.github.io/suporte-kanban-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="Kanban de Suporte. O quadro avisa quando um chamado fica para trás"></a>
 
 # Kanban de Suporte
 
-Um quadro que o time inteiro vê mudar ao vivo, com alerta de chamado sem resposta, menção nos comentários e a premiação da semana calculada ali mesmo.
+O time inteiro vê o quadro mudar na hora. Se um chamado passa de 12 horas sem ninguém mexer, ele aparece em um contador lá em cima. A premiação da semana também é calculada ali.
 
-**[Abrir a demonstração](https://mikeshiryu.github.io/suporte-kanban-showcase/demo/)** | [A história no site](https://mikeshiryu.github.io/projetos/kanban-de-suporte/)
+**[Abrir a demonstração](https://mikeshiryu.github.io/suporte-kanban-showcase/demo/)** | [Ler sobre ele no site](https://mikeshiryu.github.io/projetos/kanban-de-suporte/)
 
-Sistema do chatPro, onde trabalho. O código é da empresa e fica fechado. A demonstração usa dados fictícios.
+Fiz este sistema no chatPro, onde eu trabalho. O código é da empresa e fica fechado, então aqui você encontra a demonstração, com dados inventados.
 
 <a href="https://mikeshiryu.github.io/suporte-kanban-showcase/demo/"><img src="./assets/readme/demo.gif" width="100%" alt="Demonstração em movimento: Kanban de Suporte, com dados fictícios"></a>
 
@@ -19,19 +19,19 @@ Sistema do chatPro, onde trabalho. O código é da empresa e fica fechado. A dem
   </picture>
 </p>
 
-## Decisões técnicas
+## Por que ele funciona desse jeito
 
-| Escolhi | Em vez de | Porque |
-|---|---|---|
-| Um registro único por setor e número externo | Procurar antes de gravar | Dois envios ao mesmo tempo continuam dando um cartão só |
-| Limite de coluna que avisa | Limite que bloqueia | Quem conhece a urgência é o time |
-| Cálculo da premiação separado da tela | Conta dentro do componente | Dá para testar a regra sozinha e reaproveitar |
-| Mostrar o que ficou de fora e o motivo | Mostrar só o total | A pessoa confere a própria premiação sem perguntar |
-| Buscar os dados em sequência, com pausa e nova tentativa | Disparar tudo de uma vez | A outra plataforma tem limite de consultas |
+Cada chamado tem um registro único, formado pelo setor e pelo número que vem de fora. Se eu procurasse antes de gravar, dois envios no mesmo instante ainda poderiam virar dois cartões.
 
-## Um pedaço por dentro
+O limite da coluna avisa, mas deixa passar. Acho que quem está atendendo sabe melhor do que o sistema o que é urgente.
 
-Na premiação, cada atendimento sai com a resposta pronta: contou ou ficou de fora, e por quê.
+O cálculo da premiação eu tirei de dentro da tela, para poder testar a regra sem abrir nada. Também fiz questão de mostrar o que ficou de fora e o motivo, porque só o total não responde a dúvida de ninguém.
+
+A outra plataforma limita a quantidade de consultas. Por isso o sistema busca os dados aos poucos, com uma pausa no meio, e tenta de novo quando falha.
+
+## Um pedaço do código
+
+Este trecho decide se um atendimento conta para a premiação. Ele sempre devolve o motivo junto.
 
 ```ts
 type Atendimento = { id: string; pessoa: string; motivo: string };
@@ -49,9 +49,9 @@ export function confere(lista: Atendimento[], motivos: Set<string>): Conferido[]
 }
 ```
 
-Exemplo escrito para este README. O código do sistema é fechado.
+Escrevi este exemplo só para o README, já que o código do sistema é fechado.
 
-## Do que é feito
+## O que eu usei
 
 | Peça | Onde entra |
 |---|---|
@@ -65,17 +65,17 @@ Exemplo escrito para este README. O código do sistema é fechado.
 <summary><b>Ver as telas</b></summary>
 <br>
 
-| <img src="./assets/readme/tela-quadro.png" width="100%" alt="Cinco colunas e o alerta de quem espera"> | <img src="./assets/readme/tela-chamado.png" width="100%" alt="Checklist, conversa e histórico no mesmo chamado"> |
+| <img src="./assets/readme/tela-quadro.png" width="100%" alt="O quadro, com o aviso de quem está esperando"> | <img src="./assets/readme/tela-chamado.png" width="100%" alt="Um chamado aberto, com a conversa e o checklist"> |
 |---|---|
-| Cinco colunas e o alerta de quem espera | Checklist, conversa e histórico no mesmo chamado |
+| O quadro, com o aviso de quem está esperando | Um chamado aberto, com a conversa e o checklist |
 
-| <img src="./assets/readme/tela-comissionamento.png" width="100%" alt="A premiação da semana, pessoa por pessoa"> | <img src="./assets/readme/tela-cronograma.png" width="100%" alt="O prazo de cada chamado, por responsável"> |
+| <img src="./assets/readme/tela-comissionamento.png" width="100%" alt="A premiação da semana, pessoa por pessoa"> | <img src="./assets/readme/tela-cronograma.png" width="100%" alt="Os prazos de cada um"> |
 |---|---|
-| A premiação da semana, pessoa por pessoa | O prazo de cada chamado, por responsável |
+| A premiação da semana, pessoa por pessoa | Os prazos de cada um |
 
-<img src="./assets/readme/tela-painel.png" width="100%" alt="Carga por pessoa e idade dos chamados">
+<img src="./assets/readme/tela-painel.png" width="100%" alt="Quem está com mais chamados, e há quanto tempo">
 
-Carga por pessoa e idade dos chamados
+Quem está com mais chamados, e há quanto tempo
 
 </details>
 
